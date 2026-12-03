@@ -37,17 +37,34 @@ class OllamaClient:
         system: str | None = None,
         options: dict | None = None,
         timeout_s: float | None = None,
+        keep_alive: str | int | None = None,
     ) -> str:
         body: dict = {"model": model, "prompt": prompt, "stream": False}
         if system:
             body["system"] = system
         if options:
             body["options"] = options
+        if keep_alive is not None:
+            body["keep_alive"] = keep_alive
         if image_path is not None:
             raw = image_path.read_bytes()
             body["images"] = [base64.b64encode(raw).decode("ascii")]
         timeout = timeout_s if timeout_s is not None else self.timeout
         with httpx.Client(timeout=timeout) as client:
             r = client.post(f"{self.base_url}/api/generate", json=body)
-            r.raise_for_status()
+            try:
+                r.raise_for_status()
+            except httpx.HTTPStatusError as e:
+                detail = r.text[:300] if r.content else str(e)
+                raise RuntimeError(f"Ollama {r.status_code}: {detail}") from e
             return (r.json().get("response") or "").strip()
+
+    def unload(self, model: str) -> None:
+        import subprocess
+
+        subprocess.run(
+            ["ollama", "stop", model],
+            capture_output=True,
+            timeout=60,
+            check=False,
+        )

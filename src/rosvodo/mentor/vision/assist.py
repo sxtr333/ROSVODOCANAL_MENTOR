@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import time
 from collections.abc import Callable
 from pathlib import Path
 
@@ -48,15 +49,21 @@ def capture_and_answer(
     vision_line = ""
     if client.has_model(settings.vlm_model):
         prog(f"VLM ({settings.vlm_model})… OCR экрана, ~40–120 с", 35)
-        vision_line = compact_vision_text(
-            client.generate(
-                settings.vlm_model,
-                SCREEN_OCR_PROMPT,
-                image_path=shot,
-                options=VLM_OPTIONS,
-                timeout_s=240.0,
+        try:
+            vision_line = compact_vision_text(
+                client.generate(
+                    settings.vlm_model,
+                    SCREEN_OCR_PROMPT,
+                    image_path=shot,
+                    options=VLM_OPTIONS,
+                    timeout_s=240.0,
+                    keep_alive=0,
+                )
             )
-        )
+        except RuntimeError as e:
+            return {"ok": False, "error": str(e), "shot": str(shot), "answer": "", "vision": ""}
+        client.unload(settings.vlm_model)
+        time.sleep(1.0)
     else:
         prog("VLM не найден — пропуск", 35)
 
@@ -66,14 +73,22 @@ def capture_and_answer(
 
     if client.has_model(settings.llm_model):
         prog(f"LLM ({settings.llm_model})… ~30–90 с", 75)
-        answer = trim_language_bleed(
-            client.generate(
-                settings.llm_model,
-                merged,
-                system=CHAT_SYSTEM,
-                options=LLM_OPTIONS,
+        try:
+            answer = trim_language_bleed(
+                client.generate(
+                    settings.llm_model,
+                    merged,
+                    system=CHAT_SYSTEM,
+                    options=LLM_OPTIONS,
+                    timeout_s=180.0,
+                    keep_alive="5m",
+                )
             )
-        )
+        except RuntimeError:
+            answer = (
+                f"(LLM временно недоступен — освободите VRAM: одна модель в Ollama.)\n\n"
+                f"Контекст экрана:\n{vision_line[:1200]}"
+            )
     else:
         prog("LLM (fallback)…", 75)
         answer = chat_reply(settings, question, screenshot=shot)
