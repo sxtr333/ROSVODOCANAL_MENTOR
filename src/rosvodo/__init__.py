@@ -1,0 +1,1 @@
+"""Rosvodokanal pilot: PRESENTER + MENTOR shared package."""

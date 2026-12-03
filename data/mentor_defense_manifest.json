@@ -1,0 +1,20 @@
+{
+  "title": "MENTOR — Skill Compiler + Prompter Copilot",
+  "subtitle": "Архитектура Vitamin_D · Росводоканал УИИ · 03.12.2026",
+  "context_bullets": [
+    "Task Mining → Skill Card (YAML) → телесуфлёр L1 и RPA L2–L3",
+    "Prompter Copilot: подсказка по окну 1С/браузера из утверждённого сценария",
+    "On-prem, прозрачно для ИБ; не скрытый «копилот на собесе»",
+    "Пилот: dev-стенд record → sync → compile → guide (репозиторий sxtr333)"
+  ],
+  "kpi_table": [
+    { "Компонент": "EventIngester", "Статус": "работает", "Демо": ":8010" },
+    { "Компонент": "Skill Compiler", "Статус": "YAML", "Демо": "oco.pilot.v1" },
+    { "Компонент": "Prompter Copilot", "Статус": "CLI+API", "Демо": "guide --event-index 5" }
+  ],
+  "architecture_bullets": [
+    "Сенсоры Tier-0/1/2 + outbox offline-first",
+    "POST /api/v1/events, /prompter/hint",
+    "Связка MCP export_pilot_kpis → PRESENTER (сквозной KPI-деск)"
+  ]
+}

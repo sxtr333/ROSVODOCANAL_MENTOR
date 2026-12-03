@@ -1,0 +1,36 @@
+{
+  "title": "Росводоканал — пилот Наставник → Презентатор",
+  "subtitle": "Skill Compiler + Dual-Plane Deck Compiler (локальный прогон)",
+  "context_bullets": [
+    "Пилот ОЦО: 1С + браузер + Excel (синтетическая сессия)",
+    "Цифры на слайдах — только из JSON manifest (ТЗ: LLM не трогает KPI)",
+    "Связка MCP: export_pilot_kpis → сборка deck"
+  ],
+  "kpi_table": [
+    { "Метрика": "Hint coverage", "Было": "—", "Цель": "≥ 80%" },
+    { "Метрика": "Время операции", "Было": "baseline", "Цель": "−30%" },
+    { "Метрика": "Error rate", "Было": "0.5–3%", "Цель": "< 0.1%" }
+  ],
+  "architecture_bullets": [
+    "MENTOR: Evidence Graph → Skill Card (human-in-the-loop)",
+    "PRESENTER: Narrative (LLM позже) + Data plane (python-pptx)",
+    "GPU: sentence-transformers для semantic dedup и Visual Advisor"
+  ],
+  "datasets_for_advisor": {
+    "kpi_by_region": [
+      { "region": "Юг", "revenue_mln": 120 },
+      { "region": "Центр", "revenue_mln": 98 },
+      { "region": "Сибирь", "revenue_mln": 76 }
+    ],
+    "share_channels": [
+      { "channel": "1С", "share_pct": 62 },
+      { "channel": "Web", "share_pct": 28 },
+      { "channel": "Прочее", "share_pct": 10 }
+    ],
+    "trend_monthly": [
+      { "month": "2026-01", "ops_count": 1200 },
+      { "month": "2026-02", "ops_count": 1350 },
+      { "month": "2026-03", "ops_count": 1280 }
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+# Пилотный стенд (локально, GPU для эмбеддингов)
+python-pptx>=1.0.2
+numpy>=1.26.0
+sentence-transformers>=3.0.0
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+httpx>=0.27.0
+pyyaml>=6.0
+psutil>=5.9.0; sys_platform == "win32"
+PySide6>=6.6.0
+pynput>=1.7.6
+edge-tts>=6.1.0
+# torch — ставится отдельно с CUDA wheel (scripts/setup_venv.sh)

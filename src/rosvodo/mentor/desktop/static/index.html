@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MENTOR Copilot Shell</title>
+  <link rel="stylesheet" href="/desktop/static/styles.css" />
+</head>
+<body>
+  <div class="shell" id="shell">
+    <header class="top">
+      <span class="logo">MENTOR L1</span>
+      <span class="badge" id="apiStatus">API …</span>
+      <span class="badge" id="ollamaStatus">Ollama …</span>
+    </header>
+
+    <section class="panel" aria-label="Соединение с моделью">
+      <h2>Модель и API</h2>
+      <label>Ollama host <input id="ollamaHost" type="url" /></label>
+      <label>LLM <input id="llmModel" type="text" placeholder="qwen2.5:3b" /></label>
+      <label>VLM <input id="vlmModel" type="text" placeholder="moondream" /></label>
+      <label class="row"><input id="enableRephrase" type="checkbox" /> Перефраз (Tier-1)</label>
+      <label class="row"><input id="enableVision" type="checkbox" /> Vision по hotkey</label>
+      <label>Контекст <select id="tier0Mode"><option value="live">live</option><option value="replay">replay ОЦО</option></select></label>
+      <div class="actions">
+        <button type="button" id="btnSave">Сохранить</button>
+        <button type="button" id="btnPing">Проверить Ollama</button>
+      </div>
+    </section>
+
+    <section class="hint-panel">
+      <div class="context" id="contextLine">—</div>
+      <div class="hint" id="hintText">Ожидание контекста…</div>
+      <div class="meta" id="hintMeta"></div>
+      <div class="actions">
+        <button type="button" class="primary" id="btnRefresh">Обновить подсказку</button>
+        <button type="button" id="btnNext">Hotkey: дальше</button>
+        <label class="row"><input id="autoPoll" type="checkbox" checked /> Авто-опрос</label>
+      </div>
+    </section>
+  </div>
+  <script src="/desktop/static/app.js"></script>
+</body>
+</html>

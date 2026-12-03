@@ -1,0 +1,12 @@
+{
+  "api_base": "http://127.0.0.1:8010",
+  "ollama_host": "http://127.0.0.1:11434",
+  "llm_model": "qwen2.5:14b-instruct",
+  "vlm_model": "qwen2.5vl:7b",
+  "enable_rephrase": false,
+  "enable_vision": true,
+  "tier0_mode": "replay",
+  "session_id": "copilot-shell",
+  "poll_interval_sec": 2.0,
+  "skill_yaml": "mentor-data/skills/oco.pilot.v1.yaml"
+}

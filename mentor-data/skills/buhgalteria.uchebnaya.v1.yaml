@@ -1,0 +1,44 @@
+skill_id: buhgalteria.uchebnaya.v1
+version: 1
+autonomy_max: L2
+anchors:
+  - app: 1cv8
+    title_regex: .*Бухгалтерия предприятия.*учебная.*
+  - app: 1cv8
+    title_regex: .*1C:Enterprise.*training.*
+steps:
+  - id: home_start
+    ui_target:
+      name: Начало работы
+      role: Window
+    action: focus
+    autonomy: L1
+  - id: open_sales
+    ui_target:
+      name: Продажи
+      role: Panel
+    action: focus
+    autonomy: L1
+  - id: open_directories
+    ui_target:
+      name: Справочники
+      role: Panel
+    action: focus
+    autonomy: L1
+  - id: enter_operation
+    ui_target:
+      name: Ввести хозяйственную операцию
+      role: Link
+    action: click
+    autonomy: L1
+    voice_hint: Открой мастер хозяйственной операции или нужный раздел из меню слева.
+  - id: demo_validate
+    ui_target:
+      name: Информационная панель
+      role: Panel
+    action: validate
+    autonomy: L1
+    voice_hint: Проверь демо-данные на вкладке «Начало работы» перед вводом своих документов.
+kpi_targets:
+  hint_coverage: 0.75
+  median_duration_sec: 180

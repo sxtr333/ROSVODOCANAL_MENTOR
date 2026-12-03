@@ -1,4 +1,11 @@
+.venv/
+output/
+.cache/
+.env
 *.pptx
 .~lock.*
 **/__pycache__/
 *.pyc
+mentor-data/copilot_settings.json
+mentor-data/storage.env
+mentor-data/private/

@@ -1,0 +1,48 @@
+skill_id: oco.pilot.v1
+version: 1
+autonomy_max: L2
+anchors:
+- app: 1cv8
+  title_regex: .*1С — Реестр платежей.*
+- app: browser
+  title_regex: .*Портал ЛК — договор.*
+- app: excel
+  title_regex: .*Сверка.xlsx.*
+steps:
+- id: step_1
+  ui_target:
+    name: 1С — Реестр платежей
+    role: Window
+  action: focus
+  autonomy: L1
+- id: step_2
+  ui_target:
+    name: 1С — Реестр платежей
+    role: Window
+  action: click_filter
+  autonomy: L1
+- id: step_3
+  ui_target:
+    name: Портал ЛК — договор
+    role: Window
+  action: focus
+  autonomy: L1
+- id: step_4
+  ui_target:
+    name: Сверка.xlsx
+    role: Window
+  action: focus
+  autonomy: L1
+- id: step_5
+  ui_target:
+    name: 1С — Реестр платежей
+    role: Window
+  action: validate_row
+  autonomy: L1
+  voice_hint: Проверяем сумму по договору
+kpi_targets:
+  hint_coverage: 0.8
+  median_duration_sec: 300
+mcp_exports:
+- tool: export_pilot_kpis
+  maps_to_presenter_slide: effects_table

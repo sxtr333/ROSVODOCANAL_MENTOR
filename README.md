@@ -2,9 +2,11 @@
 
 > Этот файл содержит всю историю, ТЗ, итоги встреч (12.11, 19.11, 26.11.2026) и текущие задачи по обоим проектам. Его можно передать в новый чат на другом ПК, чтобы агент сразу вошёл в контекст.
 
-**Защита через GitHub (без pptx):** [docs/ARCHITECTURE_AND_RUNTIME.md](docs/ARCHITECTURE_AND_RUNTIME.md) → [architecture/Vitamin_D/ARCHITECTURE.md](architecture/Vitamin_D/ARCHITECTURE.md) → приложение в [transcripts/meeting_02_26.11.2026_mentor.txt](transcripts/meeting_02_26.11.2026_mentor.txt) (1С).
+**Живое демо на экране:** [docs/DEMO_ON_SCREEN.md](docs/DEMO_ON_SCREEN.md) — `src/` + `scripts/` в этом репо.
 
-**Шпаргалка с любого ПК:** [docs/REMOTE_HOME.md](docs/REMOTE_HOME.md) · [docs/knowledge/](docs/knowledge/)
+**Защита через GitHub (без pptx):** [docs/ARCHITECTURE_AND_RUNTIME.md](docs/ARCHITECTURE_AND_RUNTIME.md) → [architecture/Vitamin_D/ARCHITECTURE.md](architecture/Vitamin_D/ARCHITECTURE.md) → [transcripts/meeting_02_26.11.2026_mentor.txt](transcripts/meeting_02_26.11.2026_mentor.txt) (1С).
+
+**Шпаргалка:** [docs/REMOTE_HOME.md](docs/REMOTE_HOME.md) · [docs/knowledge/](docs/knowledge/)
 
 ---
 
