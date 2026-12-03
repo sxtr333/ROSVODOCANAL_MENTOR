@@ -2,7 +2,9 @@
 
 > Этот файл содержит всю историю, ТЗ, итоги встреч (12.11, 19.11, 26.11.2026) и текущие задачи по обоим проектам. Его можно передать в новый чат на другом ПК, чтобы агент сразу вошёл в контекст.
 
-**Код и логика 1С (для защиты):** [docs/PROJECT_CODE_LOGIC.md](docs/PROJECT_CODE_LOGIC.md)
+**Как собрал проект (код + промпты, для защиты):** [docs/HOW_I_BUILT_IT.md](docs/HOW_I_BUILT_IT.md)
+
+**Код и логика 1С (кратко):** [docs/PROJECT_CODE_LOGIC.md](docs/PROJECT_CODE_LOGIC.md)
 
 **Живое демо на экране:** [docs/DEMO_ON_SCREEN.md](docs/DEMO_ON_SCREEN.md) — `src/` + `scripts/` в этом репо.
 
