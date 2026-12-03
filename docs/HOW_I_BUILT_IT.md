@@ -218,6 +218,7 @@ r = client.post(f"{self.base_url}/api/generate", json=body)
 
 ## 9. См. также
 
+- [CURRENT_STACK_AND_BUILD.md](CURRENT_STACK_AND_BUILD.md) — железо, venv, таблица библиотек  
 - [PROJECT_CODE_LOGIC.md](PROJECT_CODE_LOGIC.md) — краткая схема потоков  
 - [ARCHITECTURE_AND_RUNTIME.md](ARCHITECTURE_AND_RUNTIME.md) — порты, модели, таблица файлов  
 - [DEMO_ON_SCREEN.md](DEMO_ON_SCREEN.md) — чеклист демо  
