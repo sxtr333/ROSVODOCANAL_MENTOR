@@ -1,0 +1,4 @@
+*.pptx
+.~lock.*
+**/__pycache__/
+*.pyc
