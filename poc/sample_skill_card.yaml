@@ -1,0 +1,39 @@
+# Пример Skill Card для демо на защите (обезличено)
+skill_id: oco.contract.payment_register.v1
+version: 1
+owner: pilot_oco
+autonomy_max: L2
+
+anchors:
+  - app: browser
+    uia_signature: "Chrome|Edge"
+    title_regex: ".*(ЛК|портал).*"
+  - app: 1cv8
+    uia_signature: "1С:Предприятие"
+    title_regex: ".*Реестр.*"
+
+steps:
+  - id: open_register
+    ui_target: { role: MenuItem, name: "Реестр платежей" }
+    voice_hint: "Открываем реестр за выбранный период"
+    autonomy: L1
+
+  - id: filter_period
+    ui_target: { role: Edit, name: "Период" }
+    voice_hint: "Задаём период как в регламенте"
+    autonomy: L1
+
+  - id: validate_row
+    rule: required_fields_present
+    voice_hint: "Проверяем обязательные реквизиты строки"
+    escalate_on_fail: L1
+    autonomy: L2
+
+kpi_targets:
+  hint_coverage: 0.8
+  median_duration_sec: 300
+  error_rate_max: 0.001
+
+mcp_exports:
+  - tool: export_pilot_kpis
+    maps_to_presenter_slide: effects_table

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MENTOR — Skill Compiler</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --card: #141c2e;
+      --accent: #3d9be9;
+      --accent2: #5eead4;
+      --text: #e8edf5;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: radial-gradient(ellipse at 20% 0%, #1a2a4a 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #243049;
+    }
+    header span { color: var(--muted); font-size: 0.9rem; }
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    .slide {
+      display: none;
+      max-width: 960px;
+      width: 100%;
+      background: var(--card);
+      border-radius: 16px;
+      padding: 2.5rem 3rem;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.45);
+      border: 1px solid #2a3650;
+      animation: fade 0.35s ease;
+    }
+    .slide.active { display: block; }
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    h1 { font-size: 2rem; margin: 0 0 0.5rem; color: var(--accent2); }
+    h2 { font-size: 1.35rem; margin: 0 0 1.25rem; font-weight: 600; }
+    p, li { line-height: 1.55; color: var(--muted); font-size: 1.05rem; }
+    li { margin: 0.4rem 0; color: var(--text); }
+    .tag {
+      display: inline-block;
+      background: #1e3a5f;
+      color: var(--accent);
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    pre {
+      background: #0a0f18;
+      padding: 1rem 1.25rem;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 0.85rem;
+      color: #a5d6ff;
+      border: 1px solid #243049;
+    }
+    nav {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: center;
+      padding: 1.25rem;
+      border-top: 1px solid #243049;
+    }
+    button {
+      background: var(--accent);
+      color: #041018;
+      border: none;
+      padding: 0.65rem 1.4rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid #3d4f6f;
+    }
+    .dots { display: flex; gap: 8px; align-items: center; }
+    .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #3d4f6f;
+    }
+    .dot.on { background: var(--accent2); }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>Наставник (MENTOR)</strong>
+    <span>Skill Compiler + Prompter Copilot · 03.12.2026</span>
+  </header>
+
+  <main>
+    <section class="slide active" data-i="0">
+      <div class="tag">Слайд 1 / 5</div>
+      <h1>От конвейера к компилятору навыков</h1>
+      <h2>Зачем новая архитектура</h2>
+      <ul>
+        <li><strong>Проблема:</strong> регламент ≠ реальность; знания в головах; 2–4 недели наставничества.</li>
+        <li><strong>Цель ТЗ:</strong> Task Mining → Process Map → телесуфлёр → RPA L0–L3.</li>
+        <li><strong>Наш фокус:</strong> не хранить «ленту скриншотов», а выпускать <strong>Skill Cards</strong> — версионируемые сценарии с KPI.</li>
+        <li><strong>Пилот:</strong> один процесс ОЦО (1С + браузер + Office), как просили на созвоне 26.11.</li>
+      </ul>
+    </section>
+
+    <section class="slide" data-i="1">
+      <div class="tag">Слайд 2 / 5</div>
+      <h1>Сенсоры: три уровня, два агента</h1>
+      <h2>Меньше GPU — больше смысла</h2>
+      <ul>
+        <li><strong>Tier-0:</strong> UIA + заголовки окон (постоянно, легко).</li>
+        <li><strong>Tier-1:</strong> ROI-скрин только при низкой уверенности + маскирование ПДн на ПК.</li>
+        <li><strong>Tier-2:</strong> голос эксперта при записи master-class (якоря шагов).</li>
+        <li><strong>1С через RDP:</strong> два контура агента + <code>correlation_id</code>.</li>
+        <li><strong>PowerShell-агент:</strong> GPO, toasts для L1 без тяжёлого стека.</li>
+      </ul>
+    </section>
+
+    <section class="slide" data-i="2">
+      <div class="tag">Слайд 3 / 5</div>
+      <h1>Evidence Graph → Skill Compiler</h1>
+      <h2>Серверный слой</h2>
+      <pre>
+События → Dedup → Evidence Graph → Process Discovery (ночь)
+                              ↓
+                    Skill Card (YAML) ← подтверждение наставника
+                              ↓
+              Prompter L1  |  RPA L2–L3  |  MCP → PRESENTER
+      </pre>
+      <ul>
+        <li>Днём — метаданные и граф; ночью — Whisper/OCR точечно.</li>
+        <li>Rules Engine на рёбрах графа, не на каждом кадре.</li>
+        <li>Совместимо с моделью событий (наработки по 1С/браузеру в группе).</li>
+      </ul>
+    </section>
+
+    <section class="slide" data-i="3">
+      <div class="tag">Слайд 4 / 5 ★</div>
+      <h1>Prompter Copilot — телесуфлёр в моменте</h1>
+      <h2>Корпоративный real-time hint (on-prem)</h2>
+      <table style="width:100%;border-collapse:collapse;font-size:0.95rem;margin:1rem 0">
+        <tr style="border-bottom:1px solid #243049"><th style="text-align:left;padding:0.4rem">Consumer-копилот</th><th style="text-align:left;padding:0.4rem">Наш MENTOR</th></tr>
+        <tr><td style="padding:0.4rem">Подсказка по контексту</td><td>UIA + Skill Card step</td></tr>
+        <tr><td style="padding:0.4rem">Горячая клавиша</td><td><code>POST /prompter/hotkey</code></td></tr>
+        <tr><td style="padding:0.4rem">Скрытый режим</td><td><strong>Явный</strong> toast/overlay (ИБ)</td></tr>
+        <tr><td style="padding:0.4rem">Ответ «от LLM»</td><td><code>voice_hint</code> + правила</td></tr>
+      </table>
+      <p style="color:#94a3b8">Демо: <code>cli guide</code> → «Проверяем сумму по договору» · Код: <code>copilot.py</code>, <code>prompter_service.py</code></p>
+    </section>
+
+    <section class="slide" data-i="4">
+      <div class="tag">Слайд 5 / 5</div>
+      <h1>MVP и эффект для бизнеса</h1>
+      <h2>4 недели после утверждения 10.12</h2>
+      <ul>
+        <li><strong>Нед. 1–2:</strong> Tier-0 + сегментация одного процесса.</li>
+        <li><strong>Нед. 3:</strong> телесуфлёр на 5 шагах Skill Card.</li>
+        <li><strong>Нед. 4:</strong> ночной pipeline + KPI (hint coverage, duration).</li>
+        <li><strong>Сквозняк:</strong> <code>export_pilot_kpis</code> по MCP → пакет слайдов инвесткомитета в PRESENTER.</li>
+      </ul>
+      <p><strong>Нужно от заказчика:</strong> тестовая 1С / обезличенный сценарий ОЦО (как у коллег).</p>
+    </section>
+  </main>
+
+  <nav>
+    <button type="button" class="secondary" id="prev">← Назад</button>
+    <div class="dots" id="dots"></div>
+    <button type="button" id="next">Далее →</button>
+  </nav>
+
+  <script>
+    const slides = [...document.querySelectorAll(".slide")];
+    let idx = 0;
+    const dotsEl = document.getElementById("dots");
+    slides.forEach((_, i) => {
+      const d = document.createElement("span");
+      d.className = "dot" + (i === 0 ? " on" : "");
+      dotsEl.appendChild(d);
+    });
+    const dots = [...dotsEl.querySelectorAll(".dot")];
+    function show(i) {
+      idx = Math.max(0, Math.min(slides.length - 1, i));
+      slides.forEach((s, j) => s.classList.toggle("active", j === idx));
+      dots.forEach((d, j) => d.classList.toggle("on", j === idx));
+    }
+    document.getElementById("prev").onclick = () => show(idx - 1);
+    document.getElementById("next").onclick = () => show(idx + 1);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); show(idx + 1); }
+      if (e.key === "ArrowLeft") show(idx - 1);
+    });
+  </script>
+</body>
+</html>

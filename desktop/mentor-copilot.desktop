@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=MENTOR Copilot
+Comment=L1 телесуфлёр (Skill Card + локальные модели)
+Exec=/home/vitamind/my_project/MENTOR_PRESENTATOR/scripts/run_copilot_app.sh
+Icon=applications-office
+Terminal=false
+Categories=Office;Development;
+StartupWMClass=MENTOR Copilot Shell
